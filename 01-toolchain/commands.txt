@@ -1,0 +1,18 @@
+# Reproduce the build and host-side verification.
+# Run from the 01-toolchain directory in Bash.
+# Toolchain: Ubuntu 22.04 packages gcc-aarch64-linux-gnu and binutils-aarch64-linux-gnu
+# (install with: sudo apt install gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu)
+
+export CROSS_COMPILE=aarch64-linux-gnu-
+make clean
+make
+file hello libmessage.so
+aarch64-linux-gnu-readelf -d hello
+aarch64-linux-gnu-readelf -d libmessage.so
+aarch64-linux-gnu-readelf --dyn-syms hello
+aarch64-linux-gnu-readelf --dyn-syms libmessage.so
+
+# ---------------------------------------------------------------
+# OPTIONAL: target hardware commands
+# Not performed: no ARM64 hardware available.
+# ---------------------------------------------------------------
